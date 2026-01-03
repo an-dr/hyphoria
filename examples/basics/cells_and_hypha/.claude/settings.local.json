@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -File:*)",
+      "Bash(./example.exe:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -22,7 +22,7 @@
 namespace hyphoria {
 
 template <typename DataTypeId>
-class CellEndpoint {
+class CellPublisherEndpoint {
     std::vector<HyphaBus<DataTypeId> *> buses;
 
 public:

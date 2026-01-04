@@ -13,7 +13,8 @@
 #include <cstdio>
 #include <memory>
 #include <string>
-#include "hyphoria/CellEndpoint.hpp"
+#include "hyphoria/CellPublisherEndpoint.hpp"
+#include "hyphoria/CellSubscriberEndpoint.hpp"
 #include "hyphoria/HyphaBus.hpp"
 
 using namespace hyphoria;
@@ -27,7 +28,7 @@ auto main(int argc, char *argv[]) -> int {
     HyphaBus<int> h1("Bus1");
     HyphaBus<int> h2("Bus2");
 
-    CellEndpoint<int> c1;
+    CellPublisherEndpoint<int> c1;
 
     c1.connect(h1);
     c1.connect(h2);

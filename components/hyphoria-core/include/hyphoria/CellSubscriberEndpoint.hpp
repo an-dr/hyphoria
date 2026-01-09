@@ -14,6 +14,9 @@
 
 #include <expected>
 #include <functional>  // std::move_only_function
+#include <memory>
+#include <vector>
+#include "hyphoria/HyphaBus.hpp"
 #include "hyphoria/Signal.hpp"
 
 namespace hyphoria {
@@ -23,6 +26,7 @@ class CellSubscriberEndpoint {
 
     using HandlerFunction = std::function<void(const Signal<DataTypeId> &)>;
     std::unordered_map<DataTypeId, HandlerFunction> handlers_;
+    std::vector<std::unique_ptr<Subscription<DataTypeId>>> subscriptions_;
 
 public:
     template <auto TypeId, typename T>
@@ -48,6 +52,11 @@ public:
         }
         it->second(signal);
         return {};
+    }
+
+    auto connect(HyphaBus<DataTypeId> &bus, std::string topic) -> void {
+        auto subscription = std::make_unique<Subscription<DataTypeId>>(bus, topic, this);
+        subscriptions_.push_back(std::move(subscription));
     }
 };
 

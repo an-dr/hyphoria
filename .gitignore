@@ -43,3 +43,6 @@ html
 # IDE files
 .vscode/
 /.idea/
+.claude
+/cmake-build-debug/
+compile_commands.json

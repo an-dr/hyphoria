@@ -50,7 +50,9 @@ public:
         , id_(bus.subscribe(topic, sub))
         , topic_(topic) {}
 
-    ~CellConnection() { bus_->unsubscribe(id_); }
+    ~CellConnection() {
+        bus_->unsubscribe(id_);
+    }
 
     // Non-copyable, movable
 };

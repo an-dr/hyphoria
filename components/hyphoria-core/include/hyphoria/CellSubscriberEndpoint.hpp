@@ -28,6 +28,9 @@ class CellSubscriberEndpoint {
     std::unordered_map<DataTypeId, HandlerFunction> handlers_;
     std::vector<std::unique_ptr<CellConnection<DataTypeId>>> subscriptions_;
 
+
+    std::vector<HyphaBus<DataTypeId> *> buses; // for unsubscribibg
+
 public:
     template <auto TypeId, typename T>
     auto registerHandler(

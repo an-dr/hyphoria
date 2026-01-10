@@ -37,7 +37,10 @@ struct EventTwo {
 };
 
 
-auto main(int argc, char *argv[]) -> int {
+auto main(
+    int argc,
+    char *argv[]
+) -> int {
     std::println("Hyphoria Test Application");
 
     const auto m1 = std::make_shared<EventOne>(1, "Hello");

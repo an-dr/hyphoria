@@ -26,13 +26,19 @@ class CellPublisherEndpoint {
     std::vector<HyphaBus<DataTypeId> *> buses;
 
 public:
-    auto connect(HyphaBus<DataTypeId> &hypha) -> bool {
+    auto connect(
+        HyphaBus<DataTypeId> &hypha
+    ) -> bool {
         buses.push_back(&hypha);
         return true;
     }
 
-    auto publish(const std::string &topic, DataTypeId dataId, std::shared_ptr<void> data,
-                 size_t size) -> void {
+    auto publish(
+        const std::string &topic,
+        DataTypeId dataId,
+        std::shared_ptr<void> data,
+        size_t size
+    ) -> void {
 
         // Make a signal
         Signal<DataTypeId> signal(data, size, dataId, topic, 0);

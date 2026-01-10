@@ -19,29 +19,29 @@ namespace hyphoria {
 
 template <typename DataTypeId>
 class Signal {
-
-public:
-    Signal(std::shared_ptr<const void> data,  //
-           const size_t dataSize,             //
-           DataTypeId dataTypeId,             //
-           std::string topic,                 //
-           const uint64_t timestamp)
-        : data_(std::move(data)),    //
-          dataSize_(dataSize),       //
-          dataType_(dataTypeId),     //
-          topic_(std::move(topic)),  //
-          timestamp_(timestamp) {}
-
-    auto getTopic() const -> std::string { return topic_; }
-    auto getDataType() const -> DataTypeId { return dataType_; }
-
-private:
     std::shared_ptr<const void> data_;
     size_t dataSize_ = 0;
     DataTypeId dataType_;
 
     std::string topic_;
     uint64_t timestamp_ = 0;
+
+public:
+    Signal(
+        std::shared_ptr<const void> data,
+        const size_t dataSize,
+        DataTypeId dataTypeId,
+        std::string topic,
+        const uint64_t timestamp
+    )
+        : data_(std::move(data))
+        , dataSize_(dataSize)
+        , dataType_(dataTypeId)
+        , topic_(std::move(topic))
+        , timestamp_(timestamp) {}
+
+    [[nodiscard]] auto getTopic() const -> std::string { return topic_; }
+    auto getDataType() const -> DataTypeId { return dataType_; }
 };
 
 }  // namespace hyphoria

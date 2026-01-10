@@ -56,7 +56,7 @@ BreakFunctionDefinitionParameters: true
 AccessModifierOffset: -4
 AlwaysBreakTemplateDeclarations: Yes
 BreakConstructorInitializers: BeforeComma
-PackConstructorInitializers: Never7
+PackConstructorInitializers: Never
 
 # Lists / Arrays
 InsertTrailingCommas: Wrapped

@@ -21,6 +21,9 @@ template <typename DataTypeId>
 class CellSubscriberEndpoint;
 
 template <typename DataTypeId>
+class CellPublisherEndpoint;
+
+template <typename DataTypeId>
 class HyphaBus;
 
 
@@ -34,7 +37,6 @@ enum class CellConnectionType {
 template <typename DataTypeId>
 class CellConnection {
 
-
 public:
     HyphaBus<DataTypeId> *bus_;
     CellConnectionType type_;
@@ -43,18 +45,23 @@ public:
 
     CellConnection(
         HyphaBus<DataTypeId> &bus,
-        const std::string &topic,
-        CellSubscriberEndpoint<DataTypeId> *sub
+        CellSubscriberEndpoint<DataTypeId> *sub,
+        const std::string &topic
     )
         : bus_(&bus)
+        , type_(CellConnectionType::Subscribing)
         , id_(bus.subscribe(topic, sub))
         , topic_(topic) {}
 
-    ~CellConnection() {
-        bus_->unsubscribe(id_);
-    }
+    ~CellConnection() { bus_->unsubscribe(id_); }
 
-    // Non-copyable, movable
+    CellConnection(
+        HyphaBus<DataTypeId> &bus,
+        CellPublisherEndpoint<DataTypeId> *pub
+    )
+        : bus_(&bus)
+        , type_(CellConnectionType::Publishing)
+        , id_(bus.add_publisher(pub)) {}
 };
 
 

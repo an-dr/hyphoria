@@ -17,37 +17,12 @@
 #include <unordered_map>
 #include <utility>
 
+#include "hyphoria/CellConnection.hpp"
 #include "hyphoria/Signal.hpp"
 
 
 namespace hyphoria {
 
-using SubscriptionHandle = size_t;
-
-// Forwards
-template <typename DataTypeId>
-class CellSubscriberEndpoint;
-
-template <typename DataTypeId>
-class HyphaBus;
-
-template <typename DataTypeId>
-class Subscription {
-
-
-public:
-    HyphaBus<DataTypeId> *bus_;
-    SubscriptionHandle handle_;
-    std::string topic_;
-
-    Subscription(HyphaBus<DataTypeId> &bus, const std::string &topic,
-                 CellSubscriberEndpoint<DataTypeId> *sub)
-        : bus_(&bus), handle_(bus.subscribe(topic, sub)), topic_(topic) {}
-
-    ~Subscription() { bus_->unsubscribe(handle_); }
-
-    // Non-copyable, movable
-};
 
 template <typename DataTypeId>
 class HyphaBus {
@@ -56,37 +31,53 @@ class HyphaBus {
     std::string name_;
 
 protected:
-    virtual auto postToBackend(const std::string &topic, const Signal<DataTypeId> &signal) -> bool {
+    virtual auto postToBackend(
+        const std::string &topic,
+        const Signal<DataTypeId> &signal
+    ) -> bool {
         std::println("{}: postToBackend(...) is not implemented!", name_);
-        std::println("{}: Signal - topic[{}] type[{}]", name_, signal.getTopic(),
-                     signal.getDataType());
+        std::println(
+            "{}: Signal - topic[{}] type[{}]", name_, signal.getTopic(), signal.getDataType()
+        );
 
         return false;
     }
 
-    virtual auto registerToBackend(std::unique_ptr<Subscription<DataTypeId>> sub)
-        -> SubscriptionHandle {
+    virtual auto registerToBackend(
+        std::unique_ptr<CellConnection<DataTypeId>> sub
+    ) -> CellConnectionId {
         std::println("{}: registerToBackend(...) is not implemented!", name_);
         return 0;
     }
 
 public:
     virtual ~HyphaBus() = default;
-    explicit HyphaBus(std::string bus_name) : name_(std::move(bus_name)) {}
-
-    auto post(const std::string &topic, const Signal<DataTypeId> &signal) -> bool {
+    explicit HyphaBus(
+        std::string bus_name
+    )
+        : name_(std::move(bus_name)) {}
+    auto post(
+        const std::string &topic,
+        const Signal<DataTypeId> &signal
+    ) -> bool {
         std::println("Published to bus {}", name_);
+
         return postToBackend(topic, signal);
     }
 
-    auto subscribe(const std::string& topic, Subscriber* sub) -> SubscriptionHandle {
+    auto subscribe(
+        const std::string &topic,
+        Subscriber *sub
+    ) -> CellConnectionId {
         std::println("Subscribed to topic {}", topic);
         // TODO: implement actual registration logic
         // For now, return a dummy handle
-        return reinterpret_cast<SubscriptionHandle>(sub);
+        return reinterpret_cast<CellConnectionId>(sub);
     }
 
-    auto unsubscribe(SubscriptionHandle handle) -> SubscriptionHandle {
+    auto unsubscribe(
+        CellConnectionId handle
+    ) -> CellConnectionId {
         std::println("Unsubscribed handle {}", handle);
         return 0;
     }

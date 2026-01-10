@@ -22,7 +22,10 @@ private:
     std::string name_;
 
 public:
-    DummyHypha(std::string const &name) : name_(std::move(name)) {
+    DummyHypha(
+        std::string const &name
+    )
+        : name_(std::move(name)) {
         std::println("[{}] Constructed", name_);
     }
     ~DummyHypha() override { std::println("[{}] Destroyed", name_); }
@@ -37,17 +40,24 @@ public:
         return true;
     }
 
-    auto send(const SignalBase<TypeId> &message) -> bool override {
+    auto send(
+        const SignalBase<TypeId> &message
+    ) -> bool override {
         std::println("[{}] Sent message with topic {}", name_, message.getTopic());
         return true;
     }
 
-    auto receive(ms timeout) -> std::optional<SignalBase<TypeId>> override {
+    auto receive(
+        ms timeout
+    ) -> std::optional<SignalBase<TypeId>> override {
         std::println("[{}] Received", name_);
         return std::nullopt;
     }
 
-    auto subscribe(std::string topic, handlerFunction<TypeId> handler) -> bool override {
+    auto subscribe(
+        std::string topic,
+        handlerFunction<TypeId> handler
+    ) -> bool override {
         std::println("[{}] Started", name_);
         return true;
     }

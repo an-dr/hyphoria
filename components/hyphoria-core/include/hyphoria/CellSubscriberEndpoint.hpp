@@ -13,7 +13,7 @@
 #pragma once
 
 #include <expected>
-#include <functional>  // std::move_only_function
+#include <functional>
 #include <memory>
 #include <vector>
 #include "hyphoria/HyphaBus.hpp"
@@ -26,15 +26,18 @@ class CellSubscriberEndpoint {
 
     using HandlerFunction = std::function<void(const Signal<DataTypeId> &)>;
     std::unordered_map<DataTypeId, HandlerFunction> handlers_;
-    std::vector<std::unique_ptr<Subscription<DataTypeId>>> subscriptions_;
+    std::vector<std::unique_ptr<CellConnection<DataTypeId>>> subscriptions_;
 
 public:
     template <auto TypeId, typename T>
-    auto registerHandler(auto &&handler) -> void {
+    auto registerHandler(
+        auto &&handler
+    ) -> void {
         // Create wrapper that extracts typed data from Signal and calls user's handler
         // Forward - to avoid copying
         HandlerFunction wrapper = [userHandler = std::forward<decltype(handler)>(handler)](
-                                      const Signal<DataTypeId> &signal) -> auto {
+                                      const Signal<DataTypeId> &signal
+                                  ) -> auto {
             // Cast void* to actual type
             const T *typedData = static_cast<const T *>(signal.getData());
 
@@ -45,7 +48,9 @@ public:
         handlers_[TypeId] = std::move(wrapper);
     }
 
-    auto onEvent(const Signal<DataTypeId> &signal) -> std::expected<void, std::string_view> {
+    auto onEvent(
+        const Signal<DataTypeId> &signal
+    ) -> std::expected<void, std::string_view> {
         auto it = handlers_.find(signal.getDataType());
         if (it == handlers_.end()) {
             return std::unexpected("No handler registered");
@@ -54,8 +59,11 @@ public:
         return {};
     }
 
-    auto connect(HyphaBus<DataTypeId> &bus, std::string topic) -> void {
-        auto subscription = std::make_unique<Subscription<DataTypeId>>(bus, topic, this);
+    auto connect(
+        HyphaBus<DataTypeId> &bus,
+        std::string topic
+    ) -> void {
+        auto subscription = std::make_unique<CellConnection<DataTypeId>>(bus, topic, this);
         subscriptions_.push_back(std::move(subscription));
     }
 };

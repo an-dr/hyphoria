@@ -13,14 +13,23 @@
 # GUI configuration tool: https://clang-format-configurator.site
 # *************************************************************************
 
-Language: Cpp
+# General
 BasedOnStyle: LLVM
-SpacesBeforeTrailingComments: 2
-IndentWidth: 4
-AccessModifierOffset: -4
-SortIncludes: true
 ColumnLimit: 100
-AlwaysBreakTemplateDeclarations: Yes
+Language: Cpp
+LineEnding: LF
+
+#Indents / Spaces
+IndentWidth: 4
+InsertNewlineAtEOF: true
+MaxEmptyLinesToKeep: 2
+TabWidth: 4
+
+# Comments
+SpacesBeforeTrailingComments: 2
+
+# Includes
+SortIncludes: true
 IncludeBlocks: Preserve
 IncludeCategories:
   - Regex: '^<.*\.h>'
@@ -36,4 +45,18 @@ IncludeCategories:
   - Regex: ".*"
     Priority: 5
 
-MaxEmptyLinesToKeep: 2
+# Params
+AlignAfterOpenBracket: BlockIndent
+AllowAllParametersOfDeclarationOnNextLine: false
+BinPackParameters: false
+BinPackArguments: false
+BreakFunctionDefinitionParameters: true
+
+# Classes / Structs
+AccessModifierOffset: -4
+AlwaysBreakTemplateDeclarations: Yes
+BreakConstructorInitializers: BeforeComma
+PackConstructorInitializers: Never
+
+# Lists / Arrays
+InsertTrailingCommas: Wrapped

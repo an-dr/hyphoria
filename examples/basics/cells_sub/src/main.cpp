@@ -23,7 +23,10 @@ using namespace hyphoria;
 // Main
 // ============================================================================
 
-auto main(int argc, char *argv[]) -> int {
+auto main(
+    int argc,
+    char *argv[]
+) -> int {
 
     HyphaBus<int> h1("Bus1");
     HyphaBus<int> h2("Bus2");
